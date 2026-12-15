@@ -29,7 +29,7 @@ To follow a newer release:
 Release synchronization
 ------------------------
 
-The hourly workflow follows CCM's GitHub Latest release, including versions whose names contain beta.
+The hourly workflow follows CCM's GitHub Latest release, including beta and RC versions published as regular releases.
 It can also be run through ``gh workflow run sync.yml --repo insanai/homebrew-ccm``.
 The workflow downloads that release's checksum manifest and checks out the matching source tag.
 CCM's Rust ``cargo xtask homebrew`` generator writes the formula from those checksums.

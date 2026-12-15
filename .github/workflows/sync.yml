@@ -10,7 +10,7 @@ concurrency:
   cancel-in-progress: false
 jobs:
   sync:
-    runs-on: macos-15
+    runs-on: macos-26
     timeout-minutes: 20
     env:
       GH_TOKEN: ${{ github.token }}
@@ -46,9 +46,9 @@ jobs:
         run: |
           set -euo pipefail
           gh release download "$CCM_TAG" --repo insanai/ccm --pattern SHA256SUMS --dir "$RUNNER_TEMP"
-          rustup toolchain install 1.98.1 --profile minimal
+          rustup toolchain install 1.100.0 --profile minimal
           cd .ccm-source
-          cargo +1.98.1 run --quiet --locked -p xtask -- homebrew \
+          cargo +1.100.0 run --quiet --locked -p xtask -- homebrew \
             "$RUNNER_TEMP/SHA256SUMS" "$GITHUB_WORKSPACE/Formula/ccm.rb"
       - name: Install and test the formula
         if: steps.latest.outputs.update == 'true'
