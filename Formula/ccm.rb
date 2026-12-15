@@ -2,28 +2,28 @@
 class Ccm < Formula
   desc "Source counts, change impact, evidence, and development cost scenarios"
   homepage "https://insanai.github.io/ccm/"
-  version "1.0.0-rc.1"
+  version "1.0.0-rc.2"
   license "LGPL-3.0-or-later"
 
   on_macos do
     on_arm do
-      url "https://github.com/insanai/ccm/releases/download/v1.0.0-rc.1/ccm-macos-arm64.tar.gz"
-      sha256 "b98de01eaa5af2503c9b7609cfeb5c6814f4e3679edbea61dea1f0e43ceab903"
+      url "https://github.com/insanai/ccm/releases/download/v1.0.0-rc.2/ccm-macos-arm64.tar.gz"
+      sha256 "dd7668f0ad65af006984de9823a7fe6f129fc2593fef28184155164fb0b7e0e9"
     end
     on_intel do
-      url "https://github.com/insanai/ccm/releases/download/v1.0.0-rc.1/ccm-macos-amd64.tar.gz"
-      sha256 "0e4ff399da51a0f1bfa0ef4ea519e1d387011b8aa21bae26ecf83c014231fe24"
+      url "https://github.com/insanai/ccm/releases/download/v1.0.0-rc.2/ccm-macos-amd64.tar.gz"
+      sha256 "a4158b93c4842637e80d7fd5f6e0c8873c590cc802824a2c0e8e9195817cfc47"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/insanai/ccm/releases/download/v1.0.0-rc.1/ccm-linux-arm64.tar.gz"
-      sha256 "8da3270c02be5e8f677920354f0a566d717cab1409172a868721171d82cb696f"
+      url "https://github.com/insanai/ccm/releases/download/v1.0.0-rc.2/ccm-linux-arm64.tar.gz"
+      sha256 "2ad49ad5cf13ec016b36528b6ae83099fc7024c6bc9309e65a760a42f2e541db"
     end
     on_intel do
-      url "https://github.com/insanai/ccm/releases/download/v1.0.0-rc.1/ccm-linux-amd64.tar.gz"
-      sha256 "ccb0f1ad38cf82a2987b9ac5469aaf7ee939a789680e96c0e02a6d51919cd126"
+      url "https://github.com/insanai/ccm/releases/download/v1.0.0-rc.2/ccm-linux-amd64.tar.gz"
+      sha256 "4af8446edc522f71ef358791f11c3d418beaa7655e6066c00bfa1004ee8ac155"
     end
   end
 
@@ -31,7 +31,7 @@ class Ccm < Formula
     bin.install "ccm"
     doc.install "README.rst"
     pkgshare.install "BUILD-INFO.txt", "NOTICE", "COPYING", "COPYING.LESSER",
-                     "LICENSE-language-data"
+                     "LICENSE-language-data", "THIRD-PARTY-NOTICES"
   end
 
   test do
@@ -40,5 +40,10 @@ class Ccm < Formula
     report = shell_output("#{bin}/ccm --json --no-cost #{testpath}")
     assert_match '"code":1', report
     assert_match '"complete":true', report
+    system "git", "init", "-q"
+    system "git", "add", "hello.rs"
+    diff = shell_output("#{bin}/ccm diff --staged --semantic --embedding-model missing --json", 4)
+    assert_match '"schema":"git-analysis-v1"', diff
+    assert_match '"code":"model-install"', diff
   end
 end
