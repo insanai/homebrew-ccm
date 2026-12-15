@@ -2,28 +2,28 @@
 class Ccm < Formula
   desc "Source counts, change impact, evidence, and development cost scenarios"
   homepage "https://insanai.github.io/ccm/"
-  version "1.0.0-beta.3"
+  version "1.0.0-rc.1"
   license "LGPL-3.0-or-later"
 
   on_macos do
     on_arm do
-      url "https://github.com/insanai/ccm/releases/download/v1.0.0-beta.3/ccm-macos-arm64.tar.gz"
-      sha256 "23527a2ef34078c681ec84b89e0f37d6441c0b4b8a4d8932e26221b6dcf41bb4"
+      url "https://github.com/insanai/ccm/releases/download/v1.0.0-rc.1/ccm-macos-arm64.tar.gz"
+      sha256 "b98de01eaa5af2503c9b7609cfeb5c6814f4e3679edbea61dea1f0e43ceab903"
     end
     on_intel do
-      url "https://github.com/insanai/ccm/releases/download/v1.0.0-beta.3/ccm-macos-amd64.tar.gz"
-      sha256 "ad4c791a634c8b4b8fb7ceeb959e50e94114b9d461a54c06e7095154fe718849"
+      url "https://github.com/insanai/ccm/releases/download/v1.0.0-rc.1/ccm-macos-amd64.tar.gz"
+      sha256 "0e4ff399da51a0f1bfa0ef4ea519e1d387011b8aa21bae26ecf83c014231fe24"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/insanai/ccm/releases/download/v1.0.0-beta.3/ccm-linux-arm64.tar.gz"
-      sha256 "bf485c36c584969065a3cc078694747b2f9a0adc08fcd3b5d0fc803fe0399c89"
+      url "https://github.com/insanai/ccm/releases/download/v1.0.0-rc.1/ccm-linux-arm64.tar.gz"
+      sha256 "8da3270c02be5e8f677920354f0a566d717cab1409172a868721171d82cb696f"
     end
     on_intel do
-      url "https://github.com/insanai/ccm/releases/download/v1.0.0-beta.3/ccm-linux-amd64.tar.gz"
-      sha256 "95b93630a56768d9879deb4e0695964e1029f553cf79aa58ff0dfaf96089a174"
+      url "https://github.com/insanai/ccm/releases/download/v1.0.0-rc.1/ccm-linux-amd64.tar.gz"
+      sha256 "ccb0f1ad38cf82a2987b9ac5469aaf7ee939a789680e96c0e02a6d51919cd126"
     end
   end
 
